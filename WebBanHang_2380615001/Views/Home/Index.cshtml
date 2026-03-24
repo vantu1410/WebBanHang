@@ -1,8 +1,37 @@
-﻿@model IEnumerable<WebBanHang_2380615001.Models.Product>
+@model IEnumerable<WebBanHang_2380615001.Models.Product>
 
 @{
     ViewData["Title"] = "Thế Giới Ăn Vặt";
 }
+<style>
+    /* Dùng @@ để Razor hiểu đây là CSS thuần, không phải mã C# */
+    @@keyframes breathing {
+        0% {
+            transform: scale(0.85);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(0.85);
+        }
+    }
+
+    /* 2. Áp dụng hiệu ứng vào ảnh */
+    .banner-phu-img {
+        animation: breathing 4s infinite ease-in-out;
+        transition: transform 0.3s ease;
+        display: block;
+    }
+
+    /* 3. Hiệu ứng Hover */
+    .banner-phu-container:hover .banner-phu-img {
+        animation-play-state: paused;
+        transform: scale(1.1) !important;
+    }
+</style>
 
 <div class="container mt-3">
     <!-- PHẦN 1: SIDEBAR & BANNER (GIỮ NGUYÊN GIAO DIỆN ĐẸP CỦA BẠN) -->
@@ -46,16 +75,21 @@
         <div class="col-md-3">
             <div class="card h-100 border-0 shadow-sm bg-dark text-white p-3 text-center d-flex flex-column justify-content-between overflow-hidden">
                 <h6 class="mt-2 fw-bold small text-uppercase">Pộ PC Food</h6>
-                <div class="rounded-3 overflow-hidden shadow-sm my-2 position-relative" style="height: 150px; background-color: #1a1a1a;">
-                    <img src="~/Image/banner-phu.jpg" class="img-fluid h-100 w-100" style="object-fit: cover;">
+
+                <!-- Bỏ fix cứng 150px, thay bằng h-auto -->
+                <div class="rounded-3 overflow-hidden shadow-sm my-2 position-relative banner-phu-container" style="height: auto; background-color: #1a1a1a;">
+                    <!-- Dùng h-auto và w-100 để ảnh to hết chiều ngang -->
+                    <img src="~/Image/banner-phu.jpg" class="img-fluid w-100 h-auto banner-phu-img" style="object-fit: cover;">
                 </div>
+
                 <div class="mb-2">
-                    @* Bấm chi tiết dẫn tới trang chi tiết sản phẩm *@
-                    <a asp-controller="Product" asp-action="Display" asp-route-id="1" class="btn btn-sm btn-outline-light rounded-pill px-4 mx-auto fw-bold">Chi tiết</a>
+                    <a asp-controller="Product" asp-action="Display" asp-route-id="1"
+                       class="btn btn-sm btn-outline-light rounded-pill px-4 mx-auto fw-bold btn-hover-effect">
+                        Chi tiết
+                    </a>
                 </div>
             </div>
         </div>
-    </div>
 
     <!-- PHẦN 2: DANH SÁCH DẠNG "PILLS" (NHỎ GỌN) -->
     <div class="mb-4">

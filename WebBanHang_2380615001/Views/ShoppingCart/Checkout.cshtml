@@ -1,0 +1,87 @@
+﻿@using WebBanHang_2380615001.Models
+@model Order
+
+@{
+    ViewData["Title"] = "Thanh toán";
+    // Lấy giá trị từ ViewBag đã tính ở Controller
+    decimal total = ViewBag.Total ?? 0;
+}
+
+<div class="container my-5">
+    <div class="row">
+        <!-- Cột bên trái: Form nhập liệu -->
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h4 class="mb-0 text-primary"><i class="bi bi-truck me-2"></i>Thông Tin Giao Hàng</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Checkout" method="post">
+                        <div class="form-group mb-4">
+                            <label asp-for="ShippingAddress" class="form-label fw-bold">Địa chỉ nhận hàng</label>
+                            <div class="input-group shadow-sm">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-geo-alt"></i></span>
+                                <input asp-for="ShippingAddress" class="form-control form-control-lg" placeholder="Số nhà, tên đường, quận/huyện..." required />
+                            </div>
+                            <span asp-validation-for="ShippingAddress" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Notes" class="form-label fw-bold">Ghi chú đơn hàng (nếu có)</label>
+                            <textarea asp-for="Notes" class="form-control shadow-sm" rows="4" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi đến..."></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-5">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2">
+                                <i class="bi bi-arrow-left me-2"></i>Quay lại giỏ hàng
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg px-5 shadow">
+                                Xác nhận đặt hàng <i class="bi bi-check-circle ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột bên phải: Tóm tắt đơn hàng -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 bg-light sticky-top" style="top: 20px;">
+                <div class="card-body p-4">
+                    <h5 class="mb-4 fw-bold border-bottom pb-2">Tóm tắt đơn hàng</h5>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Tạm tính:</span>
+                        <span class="fw-bold">@total.ToString("#,##0") <u class="text-lowercase">đ</u></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Phí vận chuyển:</span>
+                        <span class="text-success fw-bold">Miễn phí</span>
+                    </div>
+
+                    <hr class="my-3 text-muted">
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="h5 fw-bold">Tổng cộng:</span>
+                        <span class="h5 text-danger fw-bold">@total.ToString("#,##0") <u class="text-lowercase">đ</u></span>
+                    </div>
+
+                    <div class="alert alert-info border-0 shadow-sm small d-flex align-items-start mb-0">
+                        <i class="bi bi-info-circle-fill me-2 mt-1"></i>
+                        <span>Vui lòng kiểm tra kỹ thông tin địa chỉ trước khi nhấn <strong>"Đặt hàng"</strong>.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sửa lỗi Link Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net">
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
